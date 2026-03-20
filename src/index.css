@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fdfbf7;
+  --color-ink-blue: #1c3d9ecc;
+  --color-ink-black: #2b2b2b;
+  --color-highlighter-yellow: #ffff88;
+  --color-red-pen: #e44258;
+  --color-green-pen: #4ade80;
+
+  --font-caveat: 'Caveat', cursive;
+  --font-patrick: 'Patrick Hand', cursive;
+}
+
+:root {
+  --color-paper: #fdfbf7;
+}
+
+body {
+  font-family: var(--font-patrick);
+  color: var(--color-ink-black);
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 L100 0' stroke='rgba(0,0,0,0.02)' stroke-width='1' fill='none'/%3E%3Cpath d='M0 0 L100 100' stroke='rgba(0,0,0,0.02)' stroke-width='1' fill='none'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(0,0,0,0.05)'/%3E%3C/svg%3E");
+  background-size: 200px 200px, 20px 20px;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-caveat);
+}
+
+/* Doodle-style Utilities */
+.doodle-border {
+  border: 3px solid var(--color-ink-black);
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  box-shadow: 4px 5px 0px rgba(0, 0, 0, 0.15);
+}
+
+.doodle-card {
+  background: white;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  box-shadow: 3px 4px 0px var(--color-ink-black);
+  transition: all 0.2s ease;
+}
+.doodle-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 6px 0px var(--color-ink-black);
+  border-radius: 15px 255px 15px 225px/225px 15px 255px 15px;
+}
+
+.doodle-button {
+  background: var(--color-highlighter-yellow);
+  border: 3px solid var(--color-ink-black);
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  box-shadow: 4px 4px 0px var(--color-ink-black);
+  font-family: var(--font-caveat);
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.1s;
+  cursor: pointer;
+}
+.doodle-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-ink-black);
+}
+.doodle-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--color-ink-black);
+}
+
+.underline-red {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.underline-red::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: var(--color-red-pen);
+  z-index: -1;
+  transform: rotate(-2deg);
+  border-radius: 5px;
+  opacity: 0.7;
+}
+
+.highlighter {
+  background: linear-gradient(104deg, rgba(255,255,136,0) 0.9%, rgba(255,255,136,1) 2.4%, rgba(255,255,136,0.5) 5.8%, rgba(255,255,136,1) 93%, rgba(255,255,136,0.7) 96%, rgba(255,255,136,0) 98%), linear-gradient(183deg, rgba(255,255,136,0) 0%, rgba(255,255,136,0.3) 7.9%, rgba(255,255,136,0) 15%);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* Wobbly Animations */
+@keyframes wobble {
+  0% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+  100% { transform: rotate(-1deg); }
+}
+.wobble-hover:hover {
+  animation: wobble 0.3s infinite alternate;
+}
+
+.sticky-tab {
+  background: #fdf0d5;
+  border: 2px solid var(--color-ink-black);
+  border-bottom: none;
+  border-radius: 8px 12px 0 0;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-family: var(--font-caveat);
+  font-size: 1.2rem;
+  margin-right: 4px;
+}
+.sticky-tab.active {
+  background: white;
+  transform: translateY(2px);
+  border-bottom: 2px solid white;
+  z-index: 10;
+  position: relative;
+}
+
+.doodle-checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 5px 4px 6px 3px / 4px 5px 3px 6px;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+.doodle-checkbox:checked::after {
+  content: '✔';
+  position: absolute;
+  top: -8px;
+  left: 0px;
+  font-size: 24px;
+  color: var(--color-ink-blue);
+  font-family: var(--font-caveat);
+}
+
+.chip {
+  padding: 2px 10px;
+  border: 2px solid var(--color-ink-black);
+  border-radius: 20px 15px 18px 25px / 18px 20px 22px 15px;
+  font-family: var(--font-caveat);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.chip.selected {
+  background: var(--color-ink-black);
+  color: white;
+}
+.chip.selected .dot {
+  filter: brightness(2);
+}
